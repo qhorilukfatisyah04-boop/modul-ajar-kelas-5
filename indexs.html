@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Sistem Tata Surya - Kelas 5 MI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #70d6ff, #b8f2e6, #fff3b0);
+    min-height: 100vh;
+    padding: 20px;
+    color: #26324b;
+}
+
+.container {
+    max-width: 650px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.header {
+    text-align: center;
+    background: linear-gradient(135deg, #7357e8, #4a90e2);
+    color: white;
+    padding: 25px 15px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.header .planet {
+    font-size: 55px;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.header p {
+    font-size: 15px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #5b4bba;
+}
+
+.progress {
+    height: 12px;
+    background: #e8e8f5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff9f1c, #ff4d6d);
+    transition: width 0.3s;
+}
+
+.question-box {
+    background: #f1f8ff;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.question-box h2 {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.question-number {
+    color: #7b61d1;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-btn {
+    width: 100%;
+    padding: 17px;
+    border: 2px solid #dce5f5;
+    border-radius: 15px;
+    background: white;
+    color: #26324b;
+    text-align: left;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #eeeaff;
+    border-color: #8065e8;
+    transform: translateY(-2px);
+}
+
+.answer-btn:disabled {
+    cursor: default;
+}
+
+.answer-btn.correct {
+    background: #c8f7d2;
+    border-color: #27ae60;
+    color: #126b35;
+}
+
+.answer-btn.wrong {
+    background: #ffd6d6;
+    border-color: #ed5151;
+    color: #a52222;
+}
+
+.feedback {
+    display: none;
+    padding: 17px;
+    margin-top: 18px;
+    border-radius: 15px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.feedback.good {
+    background: #d9fbe3;
+    color: #176b36;
+}
+
+.feedback.bad {
+    background: #ffe1e1;
+    color: #a52222;
+}
+
+.next-btn, .restart-btn {
+    width: 100%;
+    padding: 17px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 15px;
+    background: #7655e8;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next-btn:hover, .restart-btn:hover {
+    background: #5938c9;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.result .trophy {
+    font-size: 75px;
+}
+
+.result h2 {
+    font-size: 28px;
+    color: #6548cf;
+    margin: 15px 0;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: bold;
+    color: #ff8c00;
+    margin: 15px;
+}
+
+.result p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 16px;
+        margin: 10px auto;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .question-box h2 {
+        font-size: 18px;
+    }
+
+    .answer-btn {
+        font-size: 16px;
+        padding: 16px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="planet">🪐🌎🚀</div>
+        <h1>KUIS SISTEM TATA SURYA</h1>
+        <p>Petualangan Seru Menjelajahi Luar Angkasa!</p>
+        <p><b>Kelas 5 Madrasah Ibtidaiyah</b></p>
+    </div>
+
+    <div id="quiz">
+
+        <div class="info">
+            <span id="question-count">Soal 1 dari 10</span>
+            <span id="score">⭐ Skor: 0</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-number" id="number">PERTANYAAN 1</div>
+            <h2 id="question"></h2>
+        </div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="next-btn" id="next" style="display:none"
+        onclick="nextQuestion()">Soal Berikutnya ➜</button>
+
+    </div>
+
+    <div class="result" id="result">
+        <div class="trophy" id="trophy">🏆</div>
+        <h2>Kuis Selesai!</h2>
+        <p>Hebat! Kamu sudah menyelesaikan petualangan tata surya.</p>
+        <div class="score" id="final-score">0</div>
+        <p id="message"></p>
+        <p id="correct-count"></p>
+        <button class="restart-btn" onclick="restartQuiz()">
+            🔄 Ulangi Kuis
+        </button>
+    </div>
+
+    <div class="footer">
+        🌟 Belajar itu menyenangkan! Teruslah semangat! 🌟
+    </div>
+
+</div>
+
+<script>
+const questions = [
+{
+    q: "Apa yang menjadi pusat tata surya kita?",
+    a: ["Bumi", "Bulan", "Matahari", "Mars"],
+    correct: 2,
+    explain: "Matahari merupakan pusat tata surya. Planet-planet bergerak mengelilinginya."
+},
+{
+    q: "Berapa jumlah planet dalam tata surya kita?",
+    a: ["6 planet", "7 planet", "8 planet", "9 planet"],
+    correct: 2,
+    explain: "Tata surya kita memiliki 8 planet, dari Merkurius hingga Neptunus."
+},
+{
+    q: "Planet yang paling dekat dengan Matahari adalah ...",
+    a: ["Venus", "Merkurius", "Bumi", "Mars"],
+    correct: 1,
+    explain: "Merkurius merupakan planet terdekat dengan Matahari."
+},
+{
+    q: "Planet yang kita tinggali adalah ...",
+    a: ["Jupiter", "Saturnus", "Bumi", "Uranus"],
+    correct: 2,
+    explain: "Bumi adalah tempat tinggal manusia dan berbagai makhluk hidup."
+},
+{
+    q: "Planet yang terkenal dengan cincin indahnya adalah ...",
+    a: ["Mars", "Saturnus", "Merkurius", "Venus"],
+    correct: 1,
+    explain: "Saturnus terkenal karena memiliki sistem cincin yang sangat jelas terlihat."
+},
+{
+    q: "Planet terbesar dalam tata surya adalah ...",
+    a: ["Bumi", "Mars", "Neptunus", "Jupiter"],
+    correct: 3,
+    explain: "Jupiter adalah planet terbesar dalam tata surya."
+},
+{
+    q: "Planet yang dikenal sebagai planet merah adalah ...",
+    a: ["Mars", "Venus", "Uranus", "Saturnus"],
+    correct: 0,
+    explain: "Mars disebut planet merah karena permukaannya mengandung banyak oksida besi."
+},
+{
+    q: "Apa nama satelit alami Bumi?",
+    a: ["Matahari", "Bulan", "Mars", "Komet"],
+    correct: 1,
+    explain: "Bulan adalah satelit alami Bumi yang mengelilingi Bumi."
+},
+{
+    q: "Gerakan Bumi berputar pada porosnya disebut ...",
+    a: ["Revolusi", "Rotasi", "Gravitasi", "Orbit"],
+    correct: 1,
+    explain: "Rotasi Bumi menyebabkan terjadinya pergantian siang dan malam."
+},
+{
+    q: "Gerakan Bumi mengelilingi Matahari disebut ...",
+    a: ["Rotasi", "Gerhana", "Revolusi", "Gravitasi"],
+    correct: 2,
+    explain: "Revolusi Bumi mengelilingi Matahari berlangsung sekitar 365¼ hari."
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let correctTotal = 0;
+
+function showQuestion() {
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("question-count").textContent =
+        `Soal ${current + 1} dari ${questions.length}`;
+
+    document.getElementById("number").textContent =
+        `PERTANYAAN ${current + 1}`;
+
+    document.getElementById("question").textContent = q.q;
+
+    document.getElementById("score").textContent =
+        `⭐ Skor: ${score}`;
+
+    document.getElementById("progress").style.width =
+        (current / questions.length * 100) + "%";
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer-btn";
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + answer;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answers.appendChild(button);
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback";
+    feedback.textContent = "";
+
+    document.getElementById("next").style.display = "none";
+}
+
+function checkAnswer(index, selectedButton) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".answer-btn");
+    const feedback = document.getElementById("feedback");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (index === q.correct) {
+        score += 10;
+        correctTotal++;
+
+        selectedButton.classList.add("correct");
+
+        feedback.className = "feedback show good";
+        feedback.textContent = "🎉 Hebat! Jawaban kamu benar! " + q.explain;
+
+    } else {
+        selectedButton.classList.add("wrong");
+        buttons[q.correct].classList.add("correct");
+
+        feedback.className = "feedback show bad";
+        feedback.textContent =
+            "😊 Belum tepat. Jawaban yang benar adalah " +
+            q.a[q.correct] + ". " + q.explain;
+    }
+
+    document.getElementById("score").textContent =
+        `⭐ Skor: ${score}`;
+
+    document.getElementById("next").style.display = "block";
+
+    if (current === questions.length - 1) {
+        document.getElementById("next").textContent =
+            "Lihat Hasil Kuis 🏆";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+        document.getElementById("next").textContent =
+            "Soal Berikutnya ➜";
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progress").style.width = "100%";
+
+    document.getElementById("final-score").textContent =
+        score + " / 100";
+
+    document.getElementById("correct-count").textContent =
+        `Jawaban benar: ${correctTotal} dari 10 soal.`;
+
+    let message = "";
+    let trophy = "";
+
+    if (score >= 90) {
+        message = "Luar biasa! Kamu adalah ahli tata surya! 🌟";
+        trophy = "🏆";
+    } else if (score >= 70) {
+        message = "Bagus sekali! Pengetahuanmu tentang tata surya hebat! 🚀";
+        trophy = "🥇";
+    } else if (score >= 50) {
+        message = "Bagus! Ayo belajar lagi agar semakin pintar! 😊";
+        trophy = "🥈";
+    } else {
+        message = "Jangan menyerah! Terus belajar dan coba lagi! 💪";
+        trophy = "🌈";
+    }
+
+    document.getElementById("message").textContent = message;
+    document.getElementById("trophy").textContent = trophy;
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    answered = false;
+    correctTotal = 0;
+
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
